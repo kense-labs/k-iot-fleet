@@ -1,4 +1,4 @@
-namespace core;
+namespace iot_fleet_core;
 
 import std;
 
