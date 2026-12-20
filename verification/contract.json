@@ -1,0 +1,8 @@
+{
+  "scope": "物联网设备机群分组管理，支持幂等重分配、组别迁移与容量上限保护，拒绝非法设备/组 ID 或容量溢出。",
+  "domain": "设备 ID、组 ID 与机群容量上限共 16 组分组管理验证。",
+  "mutant": [
+    "    if f.count >= f.capacity {",
+    "    if f.count > f.capacity {"
+  ]
+}
