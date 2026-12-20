@@ -1,6 +1,6 @@
 package {
     name = "iot_fleet"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1873 K 设备分组管理 (行业与生态 / 物联网与边缘)"
