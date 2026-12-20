@@ -1,6 +1,6 @@
 # k-iot-fleet
 
-K1873 · 设备分组管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1873 · 设备分组管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 物联网设备机群分组管理，支持幂等重分配、组别迁移与容量上限保护，拒绝非法设备/组 ID 或容量溢出。
 
@@ -11,7 +11,7 @@ K1873 · 设备分组管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import iot_fleet;`：
 
 ```sh
-k add kense-labs/k-iot-fleet --version "^0.1.0"
+k add kense-labs/k-iot-fleet --version "^0.1.1"
 k lock
 k audit
 ```
