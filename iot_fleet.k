@@ -17,26 +17,27 @@ struct AssignResult {
     was_existing: bool = false,
 }
 
-fn fleet_diagnostic(rc: i64) -> const u8[:] {
+inline fn fleet_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_device_or_group_id"; }
     return "fleet_capacity_exceeded";
 }
 
-fn assign_group(f: Fleet&, dev_id: i64, group_id: i64) -> AssignResult {
+inline fn assign_group(f: Fleet&, dev_id: i64, group_id: i64) -> AssignResult {
     if dev_id <= 0 || group_id <= 0 || f.capacity <= 0 || f.capacity > 16 {
         return AssignResult { ok: false, rc: 1, member_count: f.count, was_existing: false };
     }
     let idx = iot_fleet_core::find_dev(f.dev_ids[..], f.count, dev_id);
     if idx >= 0 {
-        f.group_ids[idx] = group_id;
+        f.group_ids[idx & 15] = group_id;
         return AssignResult { ok: true, rc: 0, member_count: f.count, was_existing: true };
     }
     if f.count >= f.capacity {
         return AssignResult { ok: false, rc: 2, member_count: f.count, was_existing: false };
     }
-    f.dev_ids[f.count] = dev_id;
-    f.group_ids[f.count] = group_id;
+    let ci = f.count & 15;
+    f.dev_ids[ci] = dev_id;
+    f.group_ids[ci] = group_id;
     f.count += 1;
     return AssignResult { ok: true, rc: 0, member_count: f.count, was_existing: false };
 }
